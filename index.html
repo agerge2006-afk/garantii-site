@@ -73,9 +73,9 @@
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       font-weight: 700;
-      font-size: 1.1rem;
+      font-size: 1.02rem;
       letter-spacing: -0.02em;
       white-space: nowrap;
     }
@@ -84,12 +84,13 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: 11px;
       background: rgba(245, 158, 11, 0.14);
       border: 1px solid rgba(245, 158, 11, 0.35);
-      font-size: 1.1rem;
+      font-size: 1.05rem;
     }
 
     .brand span.amp {
@@ -111,7 +112,8 @@
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
     .btn {
@@ -119,13 +121,14 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 10px 16px;
+      padding: 10px 15px;
       border-radius: 12px;
       font-size: 0.9rem;
       font-weight: 600;
       border: 1px solid transparent;
       cursor: pointer;
       transition: 0.15s ease;
+      white-space: nowrap;
     }
 
     .btn-secondary {
@@ -289,298 +292,4 @@
 
     input {
       width: 100%;
-      padding: 11px 14px;
-      border-radius: 10px;
-      border: 1px solid #334155;
-      background: var(--card-2);
-      color: #ffffff;
-      font-size: 0.95rem;
-      margin-bottom: 14px;
-    }
-
-    input:focus {
-      outline: none;
-      border-color: var(--amber);
-    }
-
-    .status-box {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      font-size: 0.9rem;
-      color: #e2e8f0;
-      white-space: pre-wrap;
-    }
-
-    .status-ok {
-      border-color: rgba(16, 185, 129, 0.5);
-      color: #6ee7b7;
-    }
-
-    .status-err {
-      border-color: rgba(239, 68, 68, 0.5);
-      color: #fca5a5;
-    }
-
-    footer {
-      padding: 32px 0;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    @media (min-width: 768px) {
-      .nav-links {
-        display: flex;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <header>
-    <div class="container nav-inner">
-      <a href="#" class="brand">
-        <span class="brand-icon">🛡️</span>
-        <span>Garanții <span class="amp">&amp;</span> Alerte</span>
-      </a>
-
-      <nav class="nav-links">
-        <a href="#functii">Funcții</a>
-        <a href="#preturi">Gratuit vs. PRO</a>
-        <a href="#activare">Activare &amp; Test</a>
-      </nav>
-
-      <div class="nav-actions">
-        <a id="nav-download-btn" href="#descarca" class="btn btn-secondary">Descarcă APK</a>
-        <a href="#preturi" class="btn btn-primary">Activează PRO</a>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="container">
-        <div class="badge">Android · Garanții, bonuri &amp; termene limită</div>
-        <h1>Nu mai pierde nicio garanție sau <span>termen limită</span></h1>
-        <p class="lead">
-          Ține evidența garanțiilor, facturilor și abonamentelor într-un singur loc și primești alerte înainte de expirare.
-        </p>
-        <div class="hero-cta">
-          <a href="#descarca" class="btn btn-primary">Descarcă aplicația Android</a>
-          <a href="#activare" class="btn btn-secondary">Verifică starea PRO</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="functii">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title">Funcții esențiale</h2>
-          <p class="section-sub">Tot ce ai nevoie ca să nu uiți când expiră garanția unui produs sau un termen important.</p>
-        </div>
-        <div class="grid-3">
-          <div class="card">
-            <h3>Evidență rapidă a garanțiilor</h3>
-            <p>Salvezi produsul, data achiziției și durata garanției, cu calcul automat al datei de expirare.</p>
-          </div>
-          <div class="card">
-            <h3>Alerte înainte de termen</h3>
-            <p>Vezi din timp produsele și termenele care se apropie de final, ca să poți reacționa la timp.</p>
-          </div>
-          <div class="card">
-            <h3>Activare PRO simplă</h3>
-            <p>Plata se face prin Stripe, iar validarea stării PRO este verificată rapid prin codul tău de referință.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="preturi">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title">Gratuit vs. PRO</h2>
-          <p class="section-sub">Începi gratuit și treci la PRO când vrei deblocarea completă.</p>
-        </div>
-        <div class="grid-2">
-          <div class="card">
-            <h3>Gratuit</h3>
-            <div class="price">0 RON <span>/ permanent</span></div>
-            <p>Potrivit pentru testare și organizare de bază a garanțiilor.</p>
-            <ul class="features">
-              <li>Adăugare garanții și date de expirare</li>
-              <li>Vizualizare rapidă pe telefon</li>
-              <li>Acces la aplicația Android</li>
-            </ul>
-            <a href="#descarca" class="btn btn-secondary">Instalează versiunea gratuită</a>
-          </div>
-
-          <div class="card featured">
-            <h3>Garanții &amp; Alerte PRO</h3>
-            <div class="price">19,99 RON <span>/ plată unică</span></div>
-            <p>Deblocare completă legată de codul tău de referință (<code>ref</code>).</p>
-            <ul class="features">
-              <li>Tot ce este inclus în varianta Gratuită</li>
-              <li>Activare automată după confirmarea plății Stripe</li>
-              <li>Verificare instantă a stării PRO</li>
-            </ul>
-            <button id="buy-pro-btn" type="button" class="btn btn-primary">Continuă spre plata Stripe</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="activare">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title">Activare &amp; Test stare PRO</h2>
-          <p class="section-sub">Introdu codul de referință (<code>ref</code>) pentru a porni checkout-ul sau pentru a verifica dacă PRO este activ.</p>
-        </div>
-
-        <div class="card" style="max-width: 620px;">
-          <label for="ref-input">Cod referință (ref)</label>
-          <input id="ref-input" type="text" placeholder="ex: test-pro-1" autocomplete="off" />
-
-          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-            <button id="checkout-action-btn" type="button" class="btn btn-primary">Pornește Checkout</button>
-            <button id="check-pro-btn" type="button" class="btn btn-secondary">Verifică PRO</button>
-          </div>
-
-          <div id="status-box" class="status-box">Aștept acțiune...</div>
-        </div>
-      </div>
-    </section>
-
-    <section id="descarca">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title">Descarcă APK Android</h2>
-          <p class="section-sub">Actualizează adresa release-ului de GitHub dacă publici o versiune nouă.</p>
-        </div>
-        <div class="card" style="max-width: 620px;">
-          <h3>Pachet instalare Android (.apk)</h3>
-          <p style="margin: 8px 0 16px;">
-            Dacă este nevoie să permiți instalarea din surse necunoscute în browserul Android, confirmă opțiunea din setările telefonului.
-          </p>
-          <a
-            id="apk-download-link"
-            href="https://github.com/agerge2006/garantii-alerte/releases/latest"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-primary"
-          >
-            Descarcă ultimul release APK
-          </a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      Garanții &amp; Alerte · Worker PRO: <code>garantii-pro-worker.agerge2006.workers.dev</code>
-    </div>
-  </footer>
-
-  <script>
-    const WORKER_URL = 'https://garantii-pro-worker.agerge2006.workers.dev';
-
-    const refInput = document.getElementById('ref-input');
-    const statusBox = document.getElementById('status-box');
-    const checkProBtn = document.getElementById('check-pro-btn');
-    const checkoutActionBtn = document.getElementById('checkout-action-btn');
-    const buyProBtn = document.getElementById('buy-pro-btn');
-
-    function setStatus(message, type = 'neutral') {
-      statusBox.textContent = message;
-      statusBox.className = 'status-box';
-      if (type === 'ok') statusBox.classList.add('status-ok');
-      if (type === 'err') statusBox.classList.add('status-err');
-    }
-
-    function getRefValue() {
-      return (refInput.value || '').trim();
-    }
-
-    async function checkProStatus(explicitRef) {
-      const ref = (explicitRef || getRefValue()).trim();
-      if (!ref) {
-        setStatus('Introdu mai întâi un cod de referință (ref).', 'err');
-        return;
-      }
-      refInput.value = ref;
-      setStatus('Se verifică starea PRO...');
-
-      try {
-        const res = await fetch(`${WORKER_URL}/check-pro?ref=${encodeURIComponent(ref)}`);
-        const data = await res.json();
-        if (!res.ok) {
-          setStatus(`Eroare verificare (${res.status}): ${data.error || 'necunoscută'}`, 'err');
-          return;
-        }
-        if (data.active) {
-          setStatus(`PRO ACTIV pentru ref "${ref}".`, 'ok');
-        } else {
-          setStatus(`PRO INACTIV pentru ref "${ref}".`, 'neutral');
-        }
-      } catch (err) {
-        setStatus(`Nu s-a putut contacta worker-ul: ${err.message}`, 'err');
-      }
-    }
-
-    async function startCheckout() {
-      const ref = getRefValue();
-      if (!ref) {
-        setStatus('Completează câmpul "Cod referință (ref)" înainte de checkout.', 'err');
-        refInput.focus();
-        return;
-      }
-
-      checkoutActionBtn.disabled = true;
-      buyProBtn.disabled = true;
-      setStatus('Se creează sesiunea Stripe Checkout...');
-
-      try {
-        const res = await fetch(`${WORKER_URL}/create-checkout`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            ref,
-            returnUrl: window.location.origin + window.location.pathname
-          })
-        });
-        const data = await res.json();
-        if (!res.ok || !data.url) {
-          setStatus(`Eroare la crearea checkout-ului: ${data.error || res.status}`, 'err');
-          return;
-        }
-        window.location.href = data.url;
-      } catch (err) {
-        setStatus(`Eroare de rețea la checkout: ${err.message}`, 'err');
-      } finally {
-        checkoutActionBtn.disabled = false;
-        buyProBtn.disabled = false;
-      }
-    }
-
-    checkProBtn.addEventListener('click', () => checkProStatus());
-    checkoutActionBtn.addEventListener('click', startCheckout);
-    buyProBtn.addEventListener('click', () => {
-      document.getElementById('activare').scrollIntoView({ behavior: 'smooth' });
-      refInput.focus();
-    });
-
-    // Dacă utilizatorul se întoarce de la Stripe cu ?paid_ref=...
-    const params = new URLSearchParams(window.location.search);
-    const paidRef = params.get('paid_ref');
-    const canceled = params.get('canceled');
-
-    if (paidRef) {
-      checkProStatus(paidRef);
-    } else if (canceled) {
-      setStatus('Plata a fost anulată. Poți încerca din nou oricând.', 'err');
-    }
-  </script>
-</body>
-</html>
+      padding: 1
