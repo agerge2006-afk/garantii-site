@@ -5,8 +5,8 @@
   // Data de compatibilitate a runtime-ului
   "compatibility_date": "2026-12-06",
 
-  // Fișierele statice servite de site (pune index.html în ./public)
+  // Fișierele statice servite de site (din rădăcina proiectului)
   "assets": {
-    "directory": "./public"
+    "directory": "."
   }
 }
