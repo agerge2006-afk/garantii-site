@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ro" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Garanții & Alerte — Nu mai pierde nicio garanție sau termen limită</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            slatebg: '#0b1120',
+            cardbg: '#111827',
+            borderdark: '#1e293b',
+            amberacc: '#f59e0b',
+            emeraldacc: '#10b981'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-slatebg text-slate-100 antialiased selection:bg-amberacc selection:text-slate-950">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 border-b border-borderdark bg-slatebg/90 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
+      <a href="#" class="flex items-center gap-2.5 text-lg font-bold tracking-tight text-white">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-amberacc/15 text-amberacc border border-amberacc/30">
+          🛡️
+        </span>
+        <span>Garanții <span class="text-amberacc">&amp;</span> Alerte</span>
+      </a>
+
+      <nav class="hidden items-center gap-7 text-sm font-medium text-slate-300 md:flex">
+        <a href="#functii" class="hover:text-white transition">Funcții</a>
+        <a href="#preturi" class="hover:text-white transition">Gratuit vs. PRO</a>
+        <a href="#activare" class="hover:text-white transition">Activare &amp; Test</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a id="nav-download-btn" href="#descarca" class="rounded-xl bg-slate-800 px-3.5 py-2 text
