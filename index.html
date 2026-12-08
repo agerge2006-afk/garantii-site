@@ -151,7 +151,8 @@
       background: var(--amber-hover);
     }
 
-    .btn-primary:disabled {
+    .btn-primary:disabled,
+    .btn-secondary:disabled {
       opacity: 0.6;
       cursor: not-allowed;
     }
@@ -244,6 +245,11 @@
       background: linear-gradient(180deg, rgba(245, 158, 11, 0.08), var(--card) 45%);
     }
 
+    .card.pro-unlocked {
+      border-color: rgba(16, 185, 129, 0.65);
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.25);
+    }
+
     .card h3 {
       font-size: 1.1rem;
       margin-bottom: 8px;
@@ -320,11 +326,13 @@
 
     .status-ok {
       border-color: rgba(16, 185, 129, 0.5);
+      background: rgba(16, 185, 129, 0.08);
       color: #6ee7b7;
     }
 
     .status-err {
       border-color: rgba(239, 68, 68, 0.5);
+      background: rgba(239, 68, 68, 0.08);
       color: #fca5a5;
     }
 
@@ -408,7 +416,7 @@
 
       <div class="nav-actions">
         <a id="nav-download-btn" href="#descarca" class="btn btn-secondary">Descarcă APK</a>
-        <a href="#preturi" class="btn btn-primary">Activează PRO</a>
+        <a id="header-pro-btn" href="#preturi" class="btn btn-primary">Activează PRO</a>
       </div>
     </div>
   </header>
@@ -423,7 +431,7 @@
         </p>
         <div class="hero-cta">
           <a href="#descarca" class="btn btn-primary">Descarcă aplicația Android</a>
-          <a href="#activare" class="btn btn-secondary">Verifică starea PRO</a>
+          <a id="hero-check-pro-btn" href="#activare" class="btn btn-secondary">Verifică starea PRO</a>
         </div>
       </div>
     </section>
@@ -470,7 +478,7 @@
             <a href="#descarca" class="btn btn-secondary">Instalează versiunea gratuită</a>
           </div>
 
-          <div class="card featured">
+          <div id="pro-plan-card" class="card featured">
             <h3>Garanții &amp; Alerte PRO</h3>
             <div class="price">19,99 RON <span>/ plată unică</span></div>
             <p>Deblocare completă legată de codul tău de referință (<code>ref</code>).</p>
@@ -492,7 +500,7 @@
           <p class="section-sub">Introdu codul de referință (<code>ref</code>) pentru a porni checkout-ul sau pentru a verifica dacă PRO este activ.</p>
         </div>
 
-        <div class="card" style="max-width: 620px;">
+        <div id="activation-card" class="card" style="max-width: 620px;">
           <label for="ref-input">Cod referință (ref)</label>
           <input id="ref-input" type="text" placeholder="ex: test-pro-1" autocomplete="off" />
 
@@ -539,12 +547,17 @@
 
   <script>
     const WORKER_URL = 'https://garantii-pro-worker.agerge2006.workers.dev';
+    const STORAGE_REF_KEY = 'garantii_pro_ref';
 
     const refInput = document.getElementById('ref-input');
     const statusBox = document.getElementById('status-box');
     const checkProBtn = document.getElementById('check-pro-btn');
     const checkoutActionBtn = document.getElementById('checkout-action-btn');
     const buyProBtn = document.getElementById('buy-pro-btn');
+    const headerProBtn = document.getElementById('header-pro-btn');
+    const heroCheckProBtn = document.getElementById('hero-check-pro-btn');
+    const proPlanCard = document.getElementById('pro-plan-card');
+    const activationCard = document.getElementById('activation-card');
 
     function setStatus(message, type = 'neutral') {
       statusBox.textContent = message;
@@ -553,33 +566,93 @@
       if (type === 'err') statusBox.classList.add('status-err');
     }
 
-    function getRefValue() {
-      return (refInput.value || '').trim();
+    function applyProActiveUi(ref, active) {
+      proPlanCard.classList.toggle('pro-unlocked', Boolean(active));
+      activationCard.classList.toggle('pro-unlocked', Boolean(active));
+
+      if (active) {
+        headerProBtn.textContent = 'PRO Activ ✓';
+        buyProBtn.textContent = 'PRO Activ ✓';
+      } else {
+        headerProBtn.textContent = 'Activează PRO';
+        buyProBtn.textContent = 'Continuă spre plata Stripe';
+      }
     }
 
-    async function checkProStatus(explicitRef) {
-      const ref = (explicitRef || getRefValue()).trim();
+    function saveRef(ref) {
+      const clean = (ref || '').trim();
+      if (clean) {
+        localStorage.setItem(STORAGE_REF_KEY, clean);
+      }
+      return clean;
+    }
+
+    function getRefValue() {
+      const typed = (refInput.value || '').trim();
+      if (typed) {
+        return saveRef(typed);
+      }
+      const saved = (localStorage.getItem(STORAGE_REF_KEY) || '').trim();
+      if (saved) {
+        refInput.value = saved;
+      }
+      return saved;
+    }
+
+    async function fetchProOnce(ref) {
+      const res = await fetch(`${WORKER_URL}/check-pro?ref=${encodeURIComponent(ref)}`);
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(`(${res.status}) ${data.error || 'eroare necunoscută'}`);
+      }
+      return Boolean(data.active);
+    }
+
+    async function checkProStatus(explicitRef, options = {}) {
+      const { retryAfterPayment = false, cleanUrl = false } = options;
+      const ref = saveRef(explicitRef || getRefValue());
+
       if (!ref) {
         setStatus('Introdu mai întâi un cod de referință (ref).', 'err');
-        return;
+        return false;
       }
+
       refInput.value = ref;
-      setStatus('Se verifică starea PRO...');
+      checkProBtn.disabled = true;
+      setStatus(`Se verifică starea PRO pentru "${ref}"...`);
 
       try {
-        const res = await fetch(`${WORKER_URL}/check-pro?ref=${encodeURIComponent(ref)}`);
-        const data = await res.json();
-        if (!res.ok) {
-          setStatus(`Eroare verificare (${res.status}): ${data.error || 'necunoscută'}`, 'err');
-          return;
+        const attempts = retryAfterPayment ? 5 : 1;
+        let isActive = false;
+
+        for (let i = 0; i < attempts; i++) {
+          isActive = await fetchProOnce(ref);
+          if (isActive) break;
+          if (i < attempts - 1) {
+            setStatus(`Plata este în curs de confirmare pentru "${ref}"... (încercarea ${i + 1}/${attempts})`);
+            await new Promise((resolve) => setTimeout(resolve, 1000));
+          }
         }
-        if (data.active) {
+
+        applyProActiveUi(ref, isActive);
+
+        if (cleanUrl) {
+          history.replaceState({}, '', window.location.pathname);
+        }
+
+        if (isActive) {
           setStatus(`PRO ACTIV pentru ref "${ref}".`, 'ok');
+          return true;
         } else {
           setStatus(`PRO INACTIV pentru ref "${ref}".`, 'neutral');
+          return false;
         }
       } catch (err) {
-        setStatus(`Nu s-a putut contacta worker-ul: ${err.message}`, 'err');
+        applyProActiveUi(ref, false);
+        setStatus(`Eroare verificare PRO: ${err.message}`, 'err');
+        return false;
+      } finally {
+        checkProBtn.disabled = false;
       }
     }
 
@@ -593,7 +666,7 @@
 
       checkoutActionBtn.disabled = true;
       buyProBtn.disabled = true;
-      setStatus('Se creează sesiunea Stripe Checkout...');
+      setStatus(`Se creează sesiunea Stripe Checkout pentru "${ref}"...`);
 
       try {
         const res = await fetch(`${WORKER_URL}/create-checkout`, {
@@ -624,15 +697,31 @@
       document.getElementById('activare').scrollIntoView({ behavior: 'smooth' });
       refInput.focus();
     });
+    heroCheckProBtn.addEventListener('click', () => {
+      if (getRefValue()) {
+        checkProStatus();
+      }
+    });
 
     const params = new URLSearchParams(window.location.search);
     const paidRef = params.get('paid_ref');
     const canceled = params.get('canceled');
 
     if (paidRef) {
-      checkProStatus(paidRef);
+      checkProStatus(paidRef, { retryAfterPayment: true, cleanUrl: true });
     } else if (canceled) {
+      const savedRef = localStorage.getItem(STORAGE_REF_KEY) || '';
+      if (savedRef) refInput.value = savedRef;
+      if (params.get('canceled')) {
+        history.replaceState({}, '', window.location.pathname);
+      }
       setStatus('Plata a fost anulată. Poți încerca din nou oricând.', 'err');
+    } else {
+      const savedRef = localStorage.getItem(STORAGE_REF_KEY) || '';
+      if (savedRef) {
+        refInput.value = savedRef;
+        checkProStatus(savedRef);
+      }
     }
   </script>
 </body>
